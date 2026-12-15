@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Диагностика: 8 тестов</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #15171d;
+      --surface-2: #1d2029;
+      --border: #2a2e3b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --tg: #229ed9;
+      --tg-hover: #1b8ac0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #42485c;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .scale-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .scale-box div {
+      margin-bottom: 4px;
+    }
+
+    .scale-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .block-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fda4af;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.38;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: #525970;
+      background: #232733;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.16);
+    }
+
+    .opt-pts {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .opt-btn.selected .opt-pts {
+      color: #fda4af;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #252936;
+    }
+
+    .btn-tg {
+      background: var(--tg);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-tg:hover {
+      background: var(--tg-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .score-line {
+      font-size: 16px;
+      color: #fda4af;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-box p {
+      font-size: 15px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .result-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      color: #d1d5db;
+      font-style: italic;
+      margin: 20px 0 12px;
+      font-size: 15px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .actions-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .question-text {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="tabs" id="tabs" aria-label="Выбор теста"></nav>
+
+    <main class="card">
+      <section id="intro-view">
+        <span class="badge" id="intro-badge"></span>
+        <h1 id="intro-title"></h1>
+        <p class="subtitle" id="intro-subtitle"></p>
+        <p class="note" id="intro-note"></p>
+        <div class="scale-box">
+          <div><strong>0 баллов</strong> - никогда, это вообще не про меня</div>
+          <div><strong>1 балл</strong> - редко, только в сильном стрессе</div>
+          <div><strong>2 балла</strong> - регулярно, замечаю за собой каждую неделю</div>
+          <div><strong>3 балла</strong> - почти каждый день, это уже мой фон</div>
+        </div>
+        <button type="button" class="btn btn-primary" id="start-btn"></button>
+      </section>
+
+      <section id="quiz-view" class="hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="block-indicator"></span>
+            <span id="question-indicator"></span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="block-title" id="block-name"></div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options-list"></div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" id="prev-btn">Назад</button>
+          <button type="button" class="btn btn-primary" id="next-btn" disabled>Дальше</button>
+        </div>
+      </section>
+
+      <section id="result-view" class="hidden">
+        <div class="score-line" id="result-score"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-box">
+          <p id="result-desc"></p>
+          <p id="result-rec"></p>
+        </div>
+        <div class="quote">«Власть над другими начинается с власти над собой»</div>
+        <p class="cta-text">Хотите разобрать вашу ситуацию без жалости и получить пошаговый план выхода?</p>
+        <div class="actions-stack">
+          <a class="btn btn-tg" id="share-tg-btn" target="_blank" rel="noopener noreferrer">Поделиться результатом в Telegram</a>
+          <a class="btn btn-primary" id="consult-tg-btn" target="_blank" rel="noopener noreferrer">Записаться на разбор (@troublemaker9333)</a>
+          <button type="button" class="btn btn-secondary" id="restart-btn">Пройти этот тест заново</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TESTS = [{"id": "relations", "tab": "Отношения", "title": "Отношения: близость или заложничество?", "subtitle": "15 жестких вопросов без воды. Проверьте, где заканчивается любовь и начинается страх остаться в одиночестве, контроль и удобство любой ценой.", "note": "Отвечайте честно - так, как есть на самом деле, а не так, как хочется выглядеть.", "startBtn": "Начать диагностику", "blockPrefix": "Блок", "blocks": [{"name": "Страх потери и слияние", "questions": ["Ваше настроение за секунду обрушивается, если партнер ответил сухо или задержал сообщение.", "Вы проглатываете обиду и молчите, лишь бы не начался конфликт и от вас не отвернулись.", "Вы проверяете телефон, соцсети или время последнего захода партнера, чтобы чуть успокоиться.", "Вы соглашаетесь на секс, встречи или планы, которых не хотите, чтобы не показаться холодным человеком.", "Мысль о расставании пугает сильнее, чем реальный дискомфорт рядом прямо сейчас."]}, {"name": "Спасательство и торг", "questions": ["Вы оправдываете резкость, срывы или обещания партнера его тяжелым детством и усталостью.", "Вы вкладываете в отношения больше времени и сил в надежде, что однажды это оценят и вернут.", "Вы ловите себя на желании «дочинить» партнера, чтобы рядом наконец стало спокойно.", "Когда к вам относятся тепло и предсказуемо, внутри становится скучно и тянет на качели.", "Вы остаетесь в контакте не ради того, что есть сейчас, а ради того, каким человек был в начале."]}, {"name": "Границы и цена мира", "questions": ["Вы отказываетесь от своих друзей, дел или отдыха, чтобы партнер не ревновал и не злился.", "После ссоры вы идете мириться первым, даже когда понимаете, что границы нарушили именно вам.", "Вы не можете прямо сказать «мне это не подходит» без длинных оправданий и чувства вины.", "Вы обсуждаете проблемы в паре с кем угодно, кроме самого партнера.", "Вы давно не понимаете, чего хотите лично вы отдельно от чужих реакций."]}], "results": [{"min": 0, "max": 14, "title": "Автономия без брони", "desc": "Вы держите контакт и не растворяетесь в чужом настроении.", "rec": "Фиксируйте моменты, где по привычке смягчаете отказ, и говорите прямо с первого раза."}, {"min": 15, "max": 29, "title": "Эмоциональный торг", "desc": "Вы покупаете спокойствие уступками и называете это терпением.", "rec": "Выберите одну границу на эту неделю и выдержите чужое недовольство, не отыгрывая назад."}, {"min": 30, "max": 45, "title": "Зависимая сцепка", "desc": "Чужая реакция управляет вашим днем сильнее, чем собственные решения.", "rec": "Уберите проверки и спасательство на 7 дней и посмотрите, сколько тревоги вылезает без них."}]}, {"id": "laziness", "tab": "Лень", "title": "Лень: усталость или саботаж?", "subtitle": "15 жестких вопросов без воды. Узнайте, где у вас реальный износ тела, а где мозг прячет страх провала под видом прокрастинации и «нет ресурса».", "note": "Отвечайте честно - так, как есть на самом деле.", "startBtn": "Начать диагностику", "blockPrefix": "Блок", "blocks": [{"name": "Побег в шум", "questions": ["Перед важной задачей вы внезапно находите срочную уборку, переписку или мелкие дела.", "Вы открываете ленту или видео «на пять минут» и приходите в себя через час с пустой головой.", "Чем выше ставка задачи, тем сильнее тянет лечь, поесть или отложить старт на завтра.", "Вы часами собираете информацию и схемы, но не делаете первый кривой шаг.", "Вечером вы вымотаны так, будто пахали весь день, хотя ключевое дело не сдвинулось."]}, {"name": "Торг с идеальностью", "questions": ["Вы не начинаете проект, если не уверены, что сделаете его безупречно с первой попытки.", "Вы ждете особого настроя, вдохновения или свободного дня без помех.", "Вы бросаете дело сразу после первого косяка, вместо того чтобы докрутить рабочий вариант.", "Вы называете страх оценки словами «мне просто это не очень надо».", "Вы берете на себя чужие срочные просьбы, чтобы законно не трогать свою главную задачу."]}, {"name": "Истощение и самобичевание", "questions": ["Даже в выходной вы не отдыхаете, а лежите и мысленно пинаете себя за список дел.", "Вы спите меньше нормы или ложитесь глубоко за полночь, а утром вините себя за вялость.", "Вы планируете на один день объем работы, который физически тянет на три.", "Вы обещаете себе «собраться с понедельника» и каждый раз срываетесь по той же схеме.", "Вы путаете отдых с залипанием в экран, после которого сил становится еще меньше."]}], "results": [{"min": 0, "max": 14, "title": "Рабочий ритм", "desc": "Вы отличаете усталость от уклонения и умеете дожимать начатое.", "rec": "Режьте лишние задачи до того, как они превратятся в фоновый шум."}, {"min": 15, "max": 29, "title": "Защита через ступор", "desc": "Мозг тормозит вас там, где страшно ошибиться или не оправдать планку.", "rec": "Ставьте таймер на 15 минут и сдавайте намеренно черновой результат."}, {"min": 30, "max": 45, "title": "Хронический саботаж", "desc": "Вы тратите топливо не на действие, а на вину и бесконечную подготовку.", "rec": "Разделите режим сна и работу, оставьте одну задачу в день и уберите экран из постели."}]}, {"id": "fear", "tab": "Страх", "title": "Страх: сигнал опасности или клетка?", "subtitle": "15 прямых вопросов. Проверьте, где вы реально страхуетесь от риска, а где заранее режете себе жизнь из-за картинок в голове.", "note": "Отвечайте по фактам, без прикрас.", "startBtn": "Пройти проверку", "blockPrefix": "Часть", "blocks": [{"name": "Катастрофы в голове", "questions": ["Из мелкого сбоя вы за минуту докручиваете в голове полный крах.", "Вы проигрываете в мыслях тяжелые разговоры, которые так и не случаются.", "Неизвестность выматывает вас сильнее, чем плохая, но понятная новость.", "Вы переспрашиваете одно и то же у разных людей, чтобы поймать короткое облегчение.", "Даже в спокойный день вы ждете подвоха и не даете себе выдохнуть."]}, {"name": "Отказ от шагов", "questions": ["Вы проходите мимо денег, проектов или людей, потому что боитесь выглядеть смешно.", "Вы называете избегание «здравым смыслом» и «неподходящим временем».", "Перед публичным шагом тело зажимается так, что проще отменить участие.", "Вы держитесь за тесную работу или привычный круг только ради иллюзии гарантии.", "Вы спрашиваете разрешения у авторитетов там, где давно можете решить сами."]}, {"name": "Контроль вместо опоры", "questions": ["Вы пытаетесь просчитать каждый шаг вперед и злитесь, когда план меняется.", "Вы не передаете задачи другим, потому что ждете от них обязательной ошибки.", "Вы читаете новости и прогнозы до тошноты, будто это защитит от потерь.", "После резкого отказа вы надолго закрываетесь и не идете на новый заход.", "Вы откладываете жизнь «на потом», когда исчезнет волнение."]}], "results": [{"min": 0, "max": 14, "title": "Трезвый риск", "desc": "Вы видите угрозы и все равно двигаетесь.", "rec": "Перед крупным шагом пишите на листе реальный ущерб и план возврата."}, {"min": 15, "max": 29, "title": "Осторожное торможение", "desc": "Тревога уже срезает часть ваших ходов.", "rec": "Раз в неделю делайте одно действие, где возможен неловкий отказ."}, {"min": 30, "max": 45, "title": "Жизнь в обороне", "desc": "Страх решает, куда вам можно идти, а куда нет.", "rec": "Сократите поток тревожных лент и отрабатывайте пугающие шаги с малого объема."}]}, {"id": "beliefs", "tab": "Убеждения", "title": "Убеждения: ваши правила или чужой скрипт?", "subtitle": "15 прямых вопросов. Найдите автоматические установки о деньгах, стыде и долге, которые управляют решениями без вашего согласия.", "note": "Отвечайте так, как живете каждый день.", "startBtn": "Пройти проверку", "blockPrefix": "Часть", "blocks": [{"name": "Чужой голос внутри", "questions": ["В момент ошибки в голове звучит фраза, подозрительно похожая на слова старших из детства.", "Вы тащите чужие ожидания, хотя они давно не дают вам ни радости, ни пользы.", "Вам стыдно просить достойную оплату за работу, которую вы делаете хорошо.", "Вы верите, что деньги и уважение достаются только через износ и страдание.", "Когда вам легко и хорошо, внутри всплывает ожидание расплаты."]}, {"name": "Жесткие ярлыки", "questions": ["Вы делите себя и людей на «победителей» и «неудачников» без промежутков.", "Один промах превращается в приговор «со мной всегда так».", "Вы уверены, что показывать слабость опасно и ею сразу воспользуются.", "Вы считаете, что менять мнение или уходить из долгого дела - позор.", "Вы обесцениваете свой результат словами «просто повезло»."]}, {"name": "Цена сценария", "questions": ["Вы замечаете, что меняете города, работы или партнеров, а финал повторяется.", "Вы спорите с фактами, лишь бы не признавать, что старое правило устарело.", "Вам трудно принять помощь или подарок без желания срочно отработать долг.", "Вы заранее решаете за других, что они вам откажут или осудят.", "Вы живете так, будто за вами постоянно наблюдает строгая комиссия."]}], "results": [{"min": 0, "max": 14, "title": "Гибкая картина", "desc": "Вы проверяете свои правила практикой и меняете их.", "rec": "Раз в квартал выписывайте три старые привычки и смотрите, работают ли они сейчас."}, {"min": 15, "max": 29, "title": "Вшитый сценарий", "desc": "Часть решений вы принимаете на автопилоте из прошлого опыта.", "rec": "Поймайте одну фразу из серии «надо терпеть» и проверьте ее свежими фактами."}, {"min": 30, "max": 45, "title": "Железная программа", "desc": "Старые установки напрямую режут доход, отдых и близость.", "rec": "Выпишите пять жестких «должен» и к каждому соберите три живых исключения."}]}, {"id": "support", "tab": "Внутренняя опора", "title": "Внутренняя опора: стержень или фасад?", "subtitle": "15 прямых вопросов. Проверьте, на чем вы стоите, когда исчезают похвала, деньги, статус и удобные обстоятельства.", "note": "Отвечайте без попытки понравиться себе.", "startBtn": "Пройти проверку", "blockPrefix": "Часть", "blocks": [{"name": "Зависимость от оценки", "questions": ["Одна кривая реплика незнакомца способна испортить вам весь вечер.", "Без похвалы и лайков вы быстро теряете интерес к своему делу.", "Вы подстраиваете тон и позицию под того, кто сидит напротив.", "Вы сравниваете себя с чужой витриной и проваливаетесь в зависть или злость.", "Вам сложно назвать три свои сильные стороны без оговорок и смущения."]}, {"name": "Устойчивость в шторм", "questions": ["При потере дохода или статуса вы теряете ощущение, что вообще чего-то стоите.", "В конфликте вы либо взрываетесь, либо немеете и не можете держать линию.", "Вы срываете обещания самому себе чаще, чем обещания чужим людям.", "Оставшись наедине в тишине на пару часов, вы срочно ищете, чем себя занять.", "Вы ждете, что придет сильный человек или событие и наконец наладит вашу жизнь."]}, {"name": "Свое решение", "questions": ["Вы принимаете выбор только после того, как его одобрят минимум двое близких.", "Вы годами носите обиду на прошлое вместо того, чтобы опереться на текущий опыт.", "После неудачи вы несколько дней не можете вернуться к простым бытовым делам.", "Вы путаете упрямство и показную жесткость со спокойной уверенностью.", "Вы не знаете, какие три правила не нарушите даже под сильным давлением."]}], "results": [{"min": 0, "max": 14, "title": "Живой стержень", "desc": "Вы держите удар и опираетесь на свои договоренности.", "rec": "Сохраняйте базовый режим сна, тела и слова себе в периоды перегрузки."}, {"min": 15, "max": 29, "title": "Шаткий баланс", "desc": "Опора работает в тихую погоду и трещит при критике.", "rec": "Ежедневно выполняйте одно маленькое обещание себе без свидетелей и отчетов."}, {"min": 30, "max": 45, "title": "Внешний костыль", "desc": "Самооценка держится на чужих реакциях и декорациях.", "rec": "Соберите список из десяти пережитых кризисов и запишите, какие ваши действия реально вытянули вас тогда."}]}, {"id": "addiction", "tab": "Зависимость", "title": "Зависимость: привычка или поводок?", "subtitle": "15 жестких вопросов без оправданий. Проверьте, где вы еще выбираете дозу, экран, сахар или стимулятор, а где уже обслуживаете тягу.", "note": "Отвечайте честно - так, как есть на самом деле, а не так, как удобно рассказывать близким.", "startBtn": "Начать диагностику", "blockPrefix": "Блок", "blocks": [{"name": "Торг и потеря стопа", "questions": ["Вы планируете «чуть-чуть и спать», а останавливаетесь только когда закончилось или вырубило.", "После срыва вы обещаете себе жесткий запрет с утра, но к вечеру снова ищете повод.", "Прежняя доза вещества, сладкого, ставок или ленты уже не дает облегчения и требует добавки.", "Вы заранее придумываете объяснение срыву еще до того, как сорвались.", "Вам проще пообещать себе бросить навсегда, чем спокойно пропустить один привычный вечер."]}, {"name": "Анестезия вместо жизни", "questions": ["Любая злость, скука или пустота за минуты превращаются в автоматическую тягу «снять напряжение».", "Без привычного допинга тело становится дерганым, раздражительным или накрывает вязкая тоска.", "Вы прячете объемы, траты или время употребления даже от тех, с кем живете.", "Обычный разговор, еда или прогулка без стимуляции кажутся пресными и пустыми.", "Вы используете разгон или торможение, чтобы просто выдержать рабочий день и уснуть."]}, {"name": "Цена отката", "questions": ["После эпизода вы теряете следующий день на отходняк, туман в голове и самобичевание.", "Из-за тяги или последствий вы уже срывали встречи, работу или важные обещания.", "Круг общения незаметно сузился до тех, кто употребляет так же или не задает вопросов.", "Вы ловите себя на мысли «я контролирую и брошу в любой момент», хотя паузы не было месяцами.", "Жизнь крутится вокруг двух точек: дотянуть до дозы и разгрести последствия после нее."]}], "results": [{"min": 0, "max": 14, "title": "Ручное управление", "desc": "Вы замечаете импульс до действия и не отдаете ему руль.", "rec": "Отслеживайте триггеры усталости и голода, чтобы не подменять отдых быстрым сбросом."}, {"min": 15, "max": 29, "title": "Петля сброса", "desc": "Привычка уже работает как основной способ гасить напряжение и пустоту.", "rec": "Введите паузу 20 минут перед каждым импульсом и фиксируйте на бумаге, какую эмоцию пытаетесь заглушить."}, {"min": 30, "max": 45, "title": "Активная сцепка", "desc": "Тяга диктует график, настроение и цену следующего дня сильнее ваших планов.", "rec": "Не держитесь на одном обещании «с понедельника», уберите доступ к триггерам и подключайте живое сопровождение специалиста."}]}, {"id": "codependency", "tab": "Созависимость", "title": "Созависимость: забота или чужая жизнь вместо своей?", "subtitle": "15 жестких вопросов без жалости. Узнайте, где вы реально помогаете близкому, а где спасаете его от последствий и теряете себя.", "note": "Отвечайте честно - по поступкам за последний месяц, а не по намерениям.", "startBtn": "Начать диагностику", "blockPrefix": "Блок", "blocks": [{"name": "Радар на чужое состояние", "questions": ["По шагам, голосу или паузе в трубке вы с порога сканируете, в каком состоянии близкий.", "Если у него срыв или мрачное настроение, ваш день автоматически летит под откос.", "Вы знаете график, долги и слабые места близкого лучше, чем свои собственные желания.", "Когда дома тихо и спокойно, вы не расслабляетесь, а ждете следующей вспышки.", "Вы чувствуете вину за нормальный ужин, смех или покупку для себя, пока близкому плохо."]}, {"name": "Спасательство и прикрытие", "questions": ["Вы закрываете чужие долги, звоните на работу вместо него или сглаживаете следы срывов.", "Вы проверяете карманы, переписки, чеки или локацию, чтобы поймать проблему заранее.", "Вы верите очередному обещанию «это последний раз», хотя сценарий повторяется по кругу.", "Вам кажется, что без вашего надзора человек окончательно пропадет.", "Вы объясняете его поведение болезнью, стрессом или плохим окружением, снимая с него выбор."]}, {"name": "Качели контроля и обиды", "questions": ["Вы ставите жесткие ультиматумы на эмоциях и сами же отменяете их через пару дней.", "После очередной попытки спасти вы злитесь на неблагодарность, но снова включаетесь.", "Разговоры с подругами и родными почти целиком сводятся к тому, что он опять сделал.", "Вы отложили здоровье, работу или личную жизнь до момента, когда близкий «возьмется за ум».", "Мысль отпустить контроль и оставить ему последствия пугает сильнее, чем жизнь в постоянном аду."]}], "results": [{"min": 0, "max": 14, "title": "Отдельные берега", "desc": "Вы видите чужую проблему, но не берете за нее полную ответственность.", "rec": "Держите правило помогать только по прямому запросу и не оплачивать чужие срывы."}, {"min": 15, "max": 29, "title": "Режим надзирателя", "desc": "Тревога толкает вас проверять, чинить и сглаживать углы за другого взрослого.", "rec": "Выберите одно последствие поведения близкого на эту неделю и не закрывайте его своими руками."}, {"min": 30, "max": 45, "title": "Полное слияние", "desc": "Ваша жизнь превратилась в обслуживание чужой нестабильности и срывов.", "rec": "Остановите проверки и финансовое прикрытие, верните фокус на свой режим и идите в разбор своей роли."}]}, {"id": "selfsearch", "tab": "Поиск себя", "title": "Поиск себя: тупик или побег от выбора?", "subtitle": "15 прямых вопросов без романтики. Проверьте, вы правда не знаете, чего хотите, или боитесь выбрать одно дело и отказаться от остальных.", "note": "Отвечайте честно - без красивых формулировок про предназначение.", "startBtn": "Пройти проверку", "blockPrefix": "Часть", "blocks": [{"name": "Чужая витрина", "questions": ["Вы регулярно меняете ориентир после чужого ролика, поста или истории успеха.", "Вам трудно отличить собственное «хочу» от желания доказать кому-то, что вы смогли.", "Даже добившись цели, вы почти не чувствуете вкуса и сразу ищете следующую планку.", "Вы описываете свою жизнь через роли для других, а без них будто теряете контур.", "Вы завидуете не чужим деньгам, а людям, которые спокойно делают одно простое дело."]}, {"name": "Вечный черновик", "questions": ["Вы скупаете курсы, книги и тесты, но редко доводите выбранную ветку до первых денег или результата.", "Вы боитесь выбрать одно направление, потому что тогда придется закрыть остальные варианты.", "Как только проходит новизна и начинается рутина, вы решаете, что «это не мое».", "Вы ждете озарения или знака вместо того, чтобы проверить гипотезу руками за месяц.", "Вы годами готовитесь к «настоящей жизни», относясь к текущему дню как к временному."]}, {"name": "Контакт с реальностью", "questions": ["Вы не можете быстро назвать пять занятий, после которых в теле становится больше ясности.", "Вы терпите дело или среду, которые давно выжигают, лишь бы не начинать с нуля.", "При вопросе «чем вы хотите заниматься через год» в голове возникает белый шум.", "Вы путаете поиск призвания с желанием найти работу вообще без скуки и трения.", "Вам проще разбирать чужие планы и давать советы, чем поставить ставку на свой шаг."]}], "results": [{"min": 0, "max": 14, "title": "Живой компас", "desc": "Вы опираетесь на практику и корректируете курс по реальному отклику.", "rec": "Раз в полгода сверяйте график и оставляйте больше дел, где есть энергия и понятный результат."}, {"min": 15, "max": 29, "title": "Затяжной выбор", "desc": "Вы слишком долго сравниваете варианты в голове и мало тестируете их вживую.", "rec": "Зафиксируйте одну гипотезу на 30 дней без смены курса и оцените итог по фактам."}, {"min": 30, "max": 45, "title": "Побег в поиски", "desc": "Формула «я еще ищу себя» прикрывает страх ошибиться и столкнуться с рутиной.", "rec": "Поставьте новые курсы на паузу, выберите одно посильное действие на этой неделе и доведите его до конца."}]}];
+
+    const SCALE_OPTIONS = [
+      { score: 0, label: "Никогда, это вообще не про меня" },
+      { score: 1, label: "Редко, только в сильном стрессе" },
+      { score: 2, label: "Регулярно, замечаю за собой каждую неделю" },
+      { score: 3, label: "Почти каждый день, это уже мой фон" }
+    ];
+
+    let activeTestIndex = 0;
+    let currentStep = 0;
+    let answers = Array(15).fill(null);
+
+    const tabsEl = document.getElementById("tabs");
+    const introView = document.getElementById("intro-view");
+    const quizView = document.getElementById("quiz-view");
+    const resultView = document.getElementById("result-view");
+
+    const introBadge = document.getElementById("intro-badge");
+    const introTitle = document.getElementById("intro-title");
+    const introSubtitle = document.getElementById("intro-subtitle");
+    const introNote = document.getElementById("intro-note");
+    const startBtn = document.getElementById("start-btn");
+
+    const blockIndicator = document.getElementById("block-indicator");
+    const questionIndicator = document.getElementById("question-indicator");
+    const progressFill = document.getElementById("progress-fill");
+    const blockNameEl = document.getElementById("block-name");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    const resultScoreEl = document.getElementById("result-score");
+    const resultTitleEl = document.getElementById("result-title");
+    const resultDescEl = document.getElementById("result-desc");
+    const resultRecEl = document.getElementById("result-rec");
+    const shareTgBtn = document.getElementById("share-tg-btn");
+    const consultTgBtn = document.getElementById("consult-tg-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function flattenQuestions(test) {
+      const list = [];
+      test.blocks.forEach((block, bIdx) => {
+        block.questions.forEach((q) => {
+          list.push({
+            blockIndex: bIdx + 1,
+            blockName: block.name,
+            text: q
+          });
+        });
+      });
+      return list;
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      TESTS.forEach((test, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (idx === activeTestIndex ? " active" : "");
+        btn.textContent = test.tab;
+        btn.addEventListener("click", () => selectTest(idx));
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function showView(view) {
+      introView.classList.toggle("hidden", view !== "intro");
+      quizView.classList.toggle("hidden", view !== "quiz");
+      resultView.classList.toggle("hidden", view !== "result");
+    }
+
+    function selectTest(idx) {
+      activeTestIndex = idx;
+      currentStep = 0;
+      answers = Array(15).fill(null);
+      renderTabs();
+      renderIntro();
+      showView("intro");
+    }
+
+    function renderIntro() {
+      const test = TESTS[activeTestIndex];
+      introBadge.textContent = "Тест " + (activeTestIndex + 1) + " из " + TESTS.length + " - " + test.tab;
+      introTitle.textContent = test.title;
+      introSubtitle.textContent = test.subtitle;
+      introNote.textContent = test.note;
+      startBtn.textContent = test.startBtn;
+    }
+
+    function renderQuestion() {
+      const test = TESTS[activeTestIndex];
+      const flat = flattenQuestions(test);
+      const item = flat[currentStep];
+
+      blockIndicator.textContent = test.blockPrefix + " " + item.blockIndex + " из 3";
+      questionIndicator.textContent = "Вопрос " + (currentStep + 1) + " из " + flat.length;
+      progressFill.style.width = (((currentStep + 1) / flat.length) * 100) + "%";
+      blockNameEl.textContent = item.blockName;
+      questionTextEl.textContent = item.text;
+
+      optionsListEl.innerHTML = "";
+      SCALE_OPTIONS.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn" + (answers[currentStep] === opt.score ? " selected" : "");
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.label;
+        const ptsSpan = document.createElement("span");
+        ptsSpan.className = "opt-pts";
+        ptsSpan.textContent = opt.score + " б.";
+        btn.appendChild(labelSpan);
+        btn.appendChild(ptsSpan);
+
+        btn.addEventListener("click", () => {
+          answers[currentStep] = opt.score;
+          renderQuestion();
+        });
+        optionsListEl.appendChild(btn);
+      });
+
+      prevBtn.textContent = currentStep === 0 ? "К описанию" : "Назад";
+      nextBtn.disabled = answers[currentStep] === null;
+      nextBtn.textContent = currentStep === flat.length - 1 ? "Показать результат" : "Дальше";
+    }
+
+    function renderResult() {
+      const test = TESTS[activeTestIndex];
+      const total = answers.reduce((sum, val) => sum + (val || 0), 0);
+      const matched = test.results.find((r) => total >= r.min && total <= r.max) || test.results[0];
+
+      resultScoreEl.textContent = "Ваш результат: " + total + " из 45 баллов";
+      resultTitleEl.textContent = matched.title;
+      resultDescEl.textContent = matched.desc;
+      resultRecEl.textContent = "Рекомендация: " + matched.rec;
+
+      const shareText = "Тест «" + test.title + "»\nРезультат: " + total + " из 45 баллов - " + matched.title + ".";
+      const shareUrl = "https://t.me/share/url?url=" + encodeURIComponent(window.location.href) + "&text=" + encodeURIComponent(shareText);
+      shareTgBtn.setAttribute("href", shareUrl);
+
+      const consultText = "Здравствуйте! Прошел(ла) тест «" + test.title + "». Результат: " + total + " из 45 баллов (" + matched.title + "). Хочу записаться на разбор.";
+      consultTgBtn.setAttribute("href", "https://t.me/troublemaker9333?text=" + encodeURIComponent(consultText));
+
+      showView("result");
+    }
+
+    startBtn.addEventListener("click", () => {
+      currentStep = 0;
+      renderQuestion();
+      showView("quiz");
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep === 0) {
+        showView("intro");
+      } else {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (answers[currentStep] === null) return;
+      if (currentStep < 14) {
+        currentStep += 1;
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentStep = 0;
+      answers = Array(15).fill(null);
+      renderQuestion();
+      showView("quiz");
+    });
+
+    selectTest(0);
+  </script>
+</body>
+</html>
